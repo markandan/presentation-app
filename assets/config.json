@@ -1,0 +1,177 @@
+{
+  "stages": [
+    {
+      "name": "Pre Show",
+      "stagenumber": 1,
+      "markdown_file": "stage-1.md",
+      "video_url": "",
+      "icon_url": ""
+    },
+    {
+      "name": "At Show",
+      "stagenumber": 2,
+      "markdown_file": "stage-2.md",
+      "video_url": "",
+      "icon_url": ""
+    },
+    {
+      "name": "Post Show",
+      "stagenumber": 3,
+      "markdown_file": "stage-2.md",
+      "video_url": "",
+      "icon_url": ""
+    }
+  ],
+  "sections": [
+    {
+      "title": "Hear about Event",
+      "video_url": "assets/videos/Section_1.mp4",
+      "icon_url": "assets/images/Section_1.png"
+    },
+    {
+      "title": "Discover Website",
+      "video_url": "assets/videos/Section_2.mp4",
+      "icon_url": "assets/images/Section_2.png"
+    },
+    {
+      "title": "Research Exhibitors",
+      "video_url": "assets/videos/Section_3.mp4",
+      "icon_url": "assets/images/Section_3.png"
+    },
+    {
+      "title": "Research Products",
+      "video_url": "assets/videos/Section_4.mp4",
+      "icon_url": "assets/images/Section_4.png"
+    },
+    {
+      "title": "Research Conference sessions",
+      "video_url": "assets/videos/Section_5.mp4",
+      "icon_url": "assets/images/Section_5.png"
+    },
+    {
+      "title": "Register to get badge",
+      "video_url": "assets/videos/Section_6.mp4",
+      "icon_url": "assets/images/Section_6.png"
+    },
+    {
+      "title": "Invite Colleagues",
+      "video_url": "assets/videos/Section_7.mp4",
+      "icon_url": "assets/images/Section_7.png"
+    },
+    {
+      "title": "See Connections registered",
+      "video_url": "assets/videos/Section_8.mp4",
+      "icon_url": "assets/images/Section_8.png"
+    },
+    {
+      "title": "Plan attendance",
+      "video_url": "assets/videos/Section_9.mp4",
+      "icon_url": "assets/images/Section_9.png"
+    },
+    {
+      "title": "Book Meetings",
+      "video_url": "assets/videos/Section_10.mp4",
+      "icon_url": "assets/images/Section_10.png"
+    },
+    {
+      "title": "Access badge email",
+      "video_url": "assets/videos/Section_11.mp4",
+      "icon_url": "assets/images/Section_11.png"
+    },
+    {
+      "title": "Get badge on screen",
+      "video_url": "assets/videos/Section_12.mp4",
+      "icon_url": "assets/images/Section_12.png"
+    },
+    {
+      "title": "Print badge",
+      "video_url": "assets/videos/Section_13.mp4",
+      "icon_url": "assets/images/Section_13.png"
+    },
+    {
+      "title": "Enter the event hall",
+      "video_url": "assets/videos/Section_14.mp4",
+      "icon_url": "assets/images/Section_14.png"
+    },
+    {
+      "title": "Login to ASX",
+      "video_url": "assets/videos/Section_15.mp4",
+      "icon_url": "assets/images/Section_15.png"
+    },
+    {
+      "title": "Orientate",
+      "video_url": "assets/videos/Section_16.mp4",
+      "icon_url": "assets/images/Section_16.png"
+    },
+    {
+      "title": "Search for company",
+      "video_url": "assets/videos/Section_17.mp4",
+      "icon_url": "assets/images/Section_17.png"
+    },
+    {
+      "title": "Search on floorplan",
+      "video_url": "assets/videos/Section_18.mp4",
+      "icon_url": "assets/images/Section_18.png"
+    },
+    {
+      "title": "Search sessions",
+      "video_url": "assets/videos/Section_19.mp4",
+      "icon_url": "assets/images/Section_19.png"
+    },
+    {
+      "title": "Colleqt exhibitor",
+      "video_url": "assets/videos/Section_20.mp4",
+      "icon_url": "assets/images/Section_20.png"
+    },
+    {
+      "title": "Recommend Exhibitors",
+      "video_url": "assets/videos/Section_21.mp4",
+      "icon_url": "assets/images/Section_21.png"
+    },
+    {
+      "title": "Scanned as a lead by an exhibitor",
+      "video_url": "assets/videos/Section_22.mp4",
+      "icon_url": "assets/images/Section_22.png"
+    },
+    {
+      "title": "Attend a educational or conference session",
+      "video_url": "assets/videos/Section_23.mp4",
+      "icon_url": "assets/images/Section_23.png"
+    },
+    {
+      "title": "Engage in session",
+      "video_url": "assets/videos/Section_24.mp4",
+      "icon_url": "assets/images/Section_24.png"
+    },
+    {
+      "title": "Colleqt session",
+      "video_url": "assets/videos/Section_25.mp4",
+      "icon_url": "assets/images/Section_25.png"
+    },
+    {
+      "title": "Meet new peer to grow professional network",
+      "video_url": "assets/videos/Section_26.mp4",
+      "icon_url": "assets/images/Section_26.png"
+    },
+    {
+      "title": "Review findings",
+      "video_url": "assets/videos/Section_27.mp4",
+      "icon_url": "assets/images/Section_27.png"
+    },
+    {
+      "title": "Contact exhibitors for follow up",
+      "video_url": "assets/videos/Section_28.mp4",
+      "icon_url": "assets/images/Section_28.png"
+    },
+    {
+      "title": "Share with boss",
+      "video_url": "assets/videos/Section_29.mp4",
+      "icon_url": "assets/images/Section_29.png"
+    },
+    {
+      "title": "Review show trends",
+      "video_url": "assets/videos/Section_30.mp4",
+      "icon_url": "assets/images/Section_30.png"
+    }
+  ]
+}

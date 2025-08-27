@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Ensure bullets display for ul elements with high specificity */
+.markdown-content ul {
+  list-style-type: disc !important;
+  padding-left: 1.25rem !important;
+  margin: 0.5rem 0 !important;
+}
+.markdown-content li {
+  margin-bottom: 0.25rem !important;
+}
+
+/* Debug description updates with visible border */
+.markdown-content {
+  padding: 0.5rem;
+}
+
+/* Fallback for unstyled elements to debug CSS loading */
+body {
+  font-family: Arial, sans-serif;
+}
