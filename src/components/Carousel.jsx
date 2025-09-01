@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
-const Carousel = ({ carouselItems, selectedItem, onItemClick, onHighlightChange }) => {
+const Carousel = ({ carouselItems, selectedItem, onItemClick, onHighlightChange, stageColor }) => {
   const carouselRef = useRef(null);
 
   // scroll into view when selected changes
@@ -68,7 +68,6 @@ const Carousel = ({ carouselItems, selectedItem, onItemClick, onHighlightChange 
       {carouselItems.map((item, idx) => {
         const isStage = item.type === "stage";
         const description = isStage ? item.name : item.section.title;
-        const stagenumber = isStage ? item.stagenumber : 0;
         const selected =
           (isStage &&
             selectedItem.type === "stage" &&
@@ -82,9 +81,10 @@ const Carousel = ({ carouselItems, selectedItem, onItemClick, onHighlightChange 
           <div
             key={idx}
             onClick={() => onItemClick(item)}
-            className={`flex flex-col items-center cursor-pointer transition-transform duration-300 min-w-20 ${selected ? "scale-115" : "scale-100"
+            className={`flex flex-col items-center cursor-pointer transition-transform duration-300 min-w-20
+              ${selected ? "scale-110" : "scale-100"
               }`}
-            style={{ zIndex: 2 }}
+            style={ selected ? { zIndex: 2, background: stageColor.bgColor}  : { zIndex: 2 }}
           >
             {isStage ? (
               <div className="flex flex-col items-center relative">
@@ -96,19 +96,8 @@ const Carousel = ({ carouselItems, selectedItem, onItemClick, onHighlightChange 
                     className="w-4 h-4.75"
                   />
                   <p className="text-sm ">
-                    <span style={{ color: "#FF5F00" }}>
-                      {description.split(" ")[0]}
-                    </span>{" "}
-                    <span style={{ color: "#000000" }} title={description}>
-                      {description.split(" ").slice(1).join(" ")}
-                    </span>
-                    <span className="italic block">
-                      <span style={{ color: "#FF5F00" }}>
-                      Stage
-                    </span>{" "}
-                    <span style={{ color: "#000000" }}>
-                      {stagenumber}
-                    </span>
+                    <span style={selected ? { color: stageColor.color }: {color:'#000'}} title={description}>
+                      {description}
                     </span>
                   </p>
                 </div>
@@ -127,11 +116,8 @@ const Carousel = ({ carouselItems, selectedItem, onItemClick, onHighlightChange 
                   )}
                 </div>
                 <p className="text-center text-sm line-clamp-2 italic">
-                  <span style={{ color: "#FF5F00" }}>
-                    {description.split(" ")[0]}
-                  </span>{" "}
-                  <span style={{ color: "#000000" }} title={description}>
-                    {description.split(" ").slice(1).join(" ")}
+                  <span style={selected ? { color: stageColor.color }: {color:'#000'}} title={description}>
+                    {description}
                   </span>
                 </p>
               </div>

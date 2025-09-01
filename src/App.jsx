@@ -12,10 +12,7 @@ const parseMarkdown = (text) => {
       ALLOWED_TAGS: ['p', 'strong', 'em', 'ul', 'li', 'h1', 'h2', 'h3'],
       ALLOWED_ATTR: []
     });
-    const styledHtml = sanitizedHtml.replace(
-      /^(<p>)?(\w+)/,
-      (match, pTag, word) => `${pTag || ""}<span style="color:#FF5F00">${word}</span>`
-    );
+    const styledHtml = sanitizedHtml;
     return styledHtml || '<p>Error rendering Markdown.</p>';
   } catch (err) {
     console.error('Markdown parsing error:', err);

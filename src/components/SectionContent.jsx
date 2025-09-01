@@ -3,7 +3,20 @@ import SubsectionCard from './SubsectionCard.jsx';
 import Carousel from './Carousel.jsx';
 
 const SectionContent = ({ selectedItem, loading, parseMarkdown, getCurrentIndex, handlePrev, handleNext, carouselItems, onItemClick }) => {
-
+  const sectionColors = {
+    'Pre Show': {
+      bgColor: '#FF5F00',
+      color: '#000'
+    },
+    'At Show': {
+      bgColor: '#2FD0C0',
+      color: '#000'
+    },
+    'Post Show': {
+      bgColor: '#4e06e6',
+      color: '#FFF'
+    },
+  };
   const videoRef = useRef(null);
   const [highlightPos, setHighlightPos] = useState({ left: 0, width: 0 });
 
@@ -30,25 +43,60 @@ const SectionContent = ({ selectedItem, loading, parseMarkdown, getCurrentIndex,
 
 
   return (
-    <div className="w-[80%] mx-auto p-6 bg-white rounded-xl shadow-lg">
-      <div className='text-center'>
-        <img src="assets/images/logo.svg" width={'64px'} style={{ margin: '0 auto' }} />
+    <div className="w-[80%] mx-auto bg-white rounded-xl shadow-lg" style={{ background: '#000', color: '#FFF', padding: '20px 40px' }}>
+      <div>
+        <img src="assets/images/logo.png" width={'64px'} />
       </div>
-      <div className="w-full border rounded-xl mt-5 mb-5 bg-white " style={{ borderColor: '#4e06e6', boxShadow: '0px 1px 1px #4e06e6' }}>
+      <div className='flex' style={{gap: '40px', marginTop: '20px', justifyContent: 'space-between'}}>
+        <div className="p-6 w-[35%] rounded-lg mb-6" style ={ !isStage ? {border: '4px solid #FF5F00', alignSelf: 'flex-start', boxShadow: '8px 8px 2px #FF5F00'}: {textAlign: 'center', width: '100%'}}>
+          {
+            !isStage && (
+              <h2 className="text-2xl font-semibold text-center mb-4">
+                <span style={{ color: "#FF5F00" }}>
+                  {title}
+                </span>{" "}
+              </h2>
+            )
+          }
+
+          <div
+            className="text-gray-200 markdown-content"
+            dangerouslySetInnerHTML={{ __html: parseMarkdown(description || 'No description available.') }}
+
+          />
+        </div>
+        {
+          videoUrl && (
+            <div className="mb-6 w-[65%]">
+              <video
+                ref={videoRef}
+                key={videoUrl} // Force re-mount on URL change
+                controls
+                className="w-full max-w-3xl rounded-lg shadow-md"
+                style={{ aspectRatio: '16/9' }}
+              >
+                <source src={videoUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          )
+        }
+      </div>
+      <div className="w-full border rounded-xl mt-5 mb-10 bg-white " style={{ borderColor: `${sectionColors[stageName].bgColor}`, boxShadow: `0px 1px 1px ${sectionColors[stageName].bgColor}` }}>
         <div className="flex items-center gap-2 w-full" style={{ position: 'relative' }}>
           {/* highlight circle */}
           <div
             style={{
               position: 'absolute',
-              width: '130px',
-              height: '130px',
-              border: '1px solid #4e06e6',
+              width: '135px',
+              height: '135px',
+              border: `1px solid ${sectionColors[stageName].bgColor}`,
               borderRadius: '50%',
-              top: '4px',
-              left: highlightPos.left,
-              background: '#FFF',
+              top: '-10px',
+              left: highlightPos.left - 2,
+              background: sectionColors[stageName].bgColor,
               zIndex: 1,
-              boxShadow: '0px 4px 4px #4e06e6',
+              boxShadow: `0px 4px 4px ${sectionColors[stageName].bgColor}`,
               transition: 'left 0.3s ease, width 0.3s ease',
               pointerEvents: 'none',
             }}
@@ -65,7 +113,7 @@ const SectionContent = ({ selectedItem, loading, parseMarkdown, getCurrentIndex,
             selectedItem={selectedItem}
             onItemClick={onItemClick}
             onHighlightChange={setHighlightPos} // <-- parent gets updated
-
+            stageColor={sectionColors[stageName]}
           />
 
           <button
@@ -77,49 +125,6 @@ const SectionContent = ({ selectedItem, loading, parseMarkdown, getCurrentIndex,
           </button>
         </div>
       </div>
-      <h1 className="text-4xl font-bold text-gray-800 text-center mb-4">
-        <span style={{ color: "#FF5F00" }}>
-          {stageName.split(" ")[0]}
-        </span>{" "}
-        <span style={{ color: "#000000" }}>
-          {stageName.split(" ").splice(1).join(" ")}
-        </span>
-      </h1>
-      {
-        !isStage && (
-          <h2 className="text-2xl font-semibold text-gray-800 text-center mb-4">
-            <span style={{ color: "#FF5F00" }}>
-              {title.split(" ")[0]}
-            </span>{" "}
-            <span style={{ color: "#000000" }}>
-              {title.split(" ").splice(1).join(" ")}
-            </span>
-          </h2>
-        )
-      }
-      <div className="p-6 rounded-lg mb-6">
-        <div
-          className="text-gray-700 markdown-content"
-          dangerouslySetInnerHTML={{ __html: parseMarkdown(description || 'No description available.') }}
-
-        />
-      </div>
-      {
-        videoUrl && (
-          <div className="flex justify-center mb-6">
-            <video
-              ref={videoRef}
-              key={videoUrl} // Force re-mount on URL change
-              controls
-              className="w-full max-w-3xl rounded-lg shadow-md"
-              style={{ aspectRatio: '16/9' }}
-            >
-              <source src={videoUrl} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        )
-      }
       {
         subsections.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-1 gap-6 mb-6">
